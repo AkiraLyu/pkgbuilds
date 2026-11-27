@@ -44,9 +44,10 @@ paru --sudo run0 -S niri-akira-git
 ```
 
 `shiguang-diary-git` tracks
-[AkiraLyu/shiguang-diary](https://github.com/AkiraLyu/shiguang-diary). It uses system
-Electron and includes the Wayland blur library, desktop launcher and application
-documentation. Its build runs the upstream tests without installing npm dependencies.
+[AkiraLyu/shiguang-diary](https://github.com/AkiraLyu/shiguang-diary). It builds the
+native C17 and GTK4 desktop client with Meson, runs the upstream C unit tests in
+isolated configuration directories, and installs the Wayland background-effect protocol
+license, desktop launcher, icons, and documentation.
 
 ```sh
 paru --sudo run0 -S shiguang-diary-git

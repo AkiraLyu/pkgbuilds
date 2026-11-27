@@ -1,66 +1,80 @@
 # Maintainer: Akira <akira.lyu.cn@gmail.com>
 _pkgname=shiguang-diary
 pkgname=$_pkgname-git
-pkgver=1.0.0.r9.gf834516
+pkgver=1.0.0.r11.gea98ce4
 pkgrel=1
 pkgdesc='Local Markdown diary editor with timelines, maps and text insights'
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url='https://github.com/AkiraLyu/shiguang-diary'
-license=('LicenseRef-unknown' 'MIT' 'OFL-1.1')
-depends=('electron>=43' 'hicolor-icon-theme' 'xdg-desktop-portal')
-makedepends=('git' 'wayland')
-checkdepends=('nodejs>=24' 'npm' 'desktop-file-utils')
+license=('MIT')
+depends=(
+    'cairo'
+    'gdk-pixbuf2'
+    'glib2'
+    'glibc'
+    'gtk4'
+    'hicolor-icon-theme'
+    'icu'
+    'libavif'
+    'libsecret'
+    'libsoup3'
+    'libwebp'
+    'openssl'
+    'pango'
+    'sqlite'
+    'wayland'
+    'yyjson'
+)
+makedepends=(
+    'git'
+    'meson'
+    'ninja'
+    'pkgconf'
+    'wayland-protocols'
+)
+checkdepends=('desktop-file-utils')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
-options=('!strip' '!debug')
+options=('!debug')
 source=("$_pkgname::git+$url.git")
 sha256sums=('SKIP')
 
 pkgver() {
     cd "$srcdir/$_pkgname"
     local _ver
-    _ver=$(sed -n 's/^[[:space:]]*"version":[[:space:]]*"\([^"]*\)".*/\1/p' package.json | head -n1)
+    _ver=$(sed -n "s/^[[:space:]]*version:[[:space:]]*'\([^']*\)'.*/\1/p" meson.build | head -n1)
     if [[ -z $_ver ]]; then
-        printf 'error: cannot read the package version from package.json\n' >&2
+        printf 'error: cannot read the project version from meson.build\n' >&2
         return 1
     fi
     printf '%s.r%s.g%s\n' "$_ver" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 build() {
-    cd "$srcdir/$_pkgname"
-    sh native/linux-wayland-blur/build.sh "$srcdir/native-wayland-blur"
+    meson setup "$srcdir/build" "$srcdir/$_pkgname" \
+        --prefix=/usr \
+        --buildtype=release \
+        -Dwerror=false
+    meson compile -C "$srcdir/build"
 }
 
 check() {
-    cd "$srcdir/$_pkgname"
-    npm test
-    desktop-file-validate packaging/dev.local.shiguang.diary.desktop
+    mkdir -p "$srcdir/test-config" "$srcdir/test-xdg"
+    SHIGUANG_CONFIG_DIR="$srcdir/test-config" \
+    XDG_CONFIG_HOME="$srcdir/test-xdg" \
+    meson test -C "$srcdir/build" --print-errorlogs
+    SHIGUANG_CONFIG_DIR="$srcdir/test-config" \
+    XDG_CONFIG_HOME="$srcdir/test-xdg" \
+    "$srcdir/build/shiguang-diary" --version
+    desktop-file-validate "$srcdir/$_pkgname/data/dev.local.shiguang.diary.desktop"
 }
 
 package() {
-    cd "$srcdir/$_pkgname"
-    local app_root="$pkgdir/usr/lib/$_pkgname"
-
-    install -d "$app_root/electron" "$app_root/public"
-    cp -R electron/. "$app_root/electron/"
-    cp -R public/. "$app_root/public/"
-    install -Dm644 package.json "$app_root/package.json"
-    install -Dm755 "$srcdir/native-wayland-blur/libshiguang-wayland-blur.so" \
-        "$app_root/libshiguang-wayland-blur.so"
-
-    install -Dm755 packaging/shiguang-diary "$pkgdir/usr/bin/shiguang-diary"
-    install -Dm644 packaging/dev.local.shiguang.diary.desktop \
-        "$pkgdir/usr/share/applications/dev.local.shiguang.diary.desktop"
-    install -Dm644 build/icon.png \
-        "$pkgdir/usr/share/icons/hicolor/512x512/apps/dev.local.shiguang.diary.png"
-
+    DESTDIR="$pkgdir" meson install -C "$srcdir/build"
     install -d "$pkgdir/usr/share/doc/$pkgname"
-    cp -R README.md docs "$pkgdir/usr/share/doc/$pkgname/"
-    install -Dm644 native/linux-wayland-blur/LICENSE.open-orpheus \
-        "$pkgdir/usr/share/licenses/$pkgname/LICENSE.open-orpheus"
-    install -Dm644 public/vendor/katex/LICENSE \
-        "$pkgdir/usr/share/licenses/$pkgname/LICENSE.katex"
-    install -Dm644 public/fonts/LICENSE.txt \
-        "$pkgdir/usr/share/licenses/$pkgname/LICENSE.fonts"
+    cp -R "$srcdir/$_pkgname/README.md" "$srcdir/$_pkgname/docs" \
+        "$pkgdir/usr/share/doc/$pkgname/"
+    install -Dm644 \
+        "$srcdir/$_pkgname/data/protocols/LICENSE.ext-background-effect-v1" \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE.ext-background-effect-v1"
 }
