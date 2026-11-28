@@ -1,12 +1,11 @@
 pkgbase = kde-config
 	pkgdesc = Personal KDE appearance settings and theme controls
 	pkgver = 1.0.0
-	pkgrel = 8
+	pkgrel = 9
 	url = https://github.com/AkiraLyu/kde-plugins
 	arch = any
 	license = LicenseRef-unknown
 	makedepends = git
-	depends = appgrid
 	depends = adjustable-task-manager
 	depends = kate-translucent-bars
 	depends = wechat-glass-live
