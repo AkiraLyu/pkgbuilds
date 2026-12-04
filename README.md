@@ -63,6 +63,17 @@ paru --sudo run0 -S kde-mimeapps-export-git
 kde-mimeapps-export --dry-run
 ```
 
+`ceramics-mk2-ctl-git` tracks
+[AkiraLyu/ceramics-mk2-ctl](https://github.com/AkiraLyu/ceramics-mk2-ctl). It builds
+the C11 and GTK4 desktop controller with Meson, runs the backend protocol unit tests,
+and installs the Python RFCOMM/BlueZ CLI backend (`ceramics-ctl`), desktop launcher,
+icon, protocol documentation, and MIT license.
+
+```sh
+paru --sudo run0 -S ceramics-mk2-ctl-git
+ceramics-mk2-gtk
+```
+
 `noto-sans-akira-git` installs six desktop font weights from
 [AkiraLyu/noto-sans](https://github.com/AkiraLyu/noto-sans). The family preserves
 Noto Sans CJK SC Latin glyphs and provides proportional Western punctuation.

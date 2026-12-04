@@ -1,0 +1,78 @@
+# Maintainer: Akira <akira.uestc@gmail.com>
+_pkgname=ceramics-mk2-ctl
+pkgname=$_pkgname-git
+pkgver=0.1.0.r1.g3b2a902
+pkgrel=1
+pkgdesc='Linux CLI and GTK4 desktop controller for ROSE Ceramics MK2 Bluetooth earbuds'
+arch=('x86_64' 'aarch64')
+url='https://github.com/AkiraLyu/ceramics-mk2-ctl'
+license=('MIT')
+depends=(
+    'bluez'
+    'cairo'
+    'glib2'
+    'glibc'
+    'gtk4'
+    'hicolor-icon-theme'
+    'json-glib'
+    'python'
+    'systemd'
+)
+makedepends=(
+    'git'
+    'meson'
+    'ninja'
+    'pkgconf'
+)
+checkdepends=('desktop-file-utils')
+optdepends=(
+    'pipewire: A2DP active codec integration'
+    'wireshark-cli: decode Android Bluetooth HCI logs with parse_btsnoop.py'
+    'android-tools: export Android bugreports via adb'
+)
+provides=("$_pkgname")
+conflicts=("$_pkgname")
+options=('!debug')
+source=("$_pkgname::git+$url.git")
+sha256sums=('SKIP')
+
+pkgver() {
+    cd "$srcdir/$_pkgname"
+    local _ver
+    _ver=$(sed -n "s/^[[:space:]]*version:[[:space:]]*'\([^']*\)'.*/\1/p" frontend/meson.build | head -n1)
+    if [[ -z $_ver ]]; then
+        printf 'error: cannot read the project version from frontend/meson.build\n' >&2
+        return 1
+    fi
+    printf '%s.r%s.g%s\n' "$_ver" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+build() {
+    meson setup "$srcdir/build" "$srcdir/$_pkgname/frontend" \
+        --prefix=/usr \
+        --buildtype=release \
+        -Dwerror=false
+    meson compile -C "$srcdir/build"
+}
+
+check() {
+    python3 -m unittest discover -s "$srcdir/$_pkgname/backend/tests" -v
+    desktop-file-validate "$srcdir/build/io.github.ceramics_mk2.Control.desktop"
+}
+
+package() {
+    DESTDIR="$pkgdir" meson install -C "$srcdir/build"
+
+    local _site
+    _site=$(python3 -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')
+    install -d "$pkgdir$_site/ceramics_ctl"
+    install -Dm644 "$srcdir/$_pkgname/backend/ceramics_ctl"/*.py "$pkgdir$_site/ceramics_ctl/"
+    python3 -m compileall -q -d "$_site/ceramics_ctl" "$pkgdir$_site/ceramics_ctl"
+    install -Dm755 "$srcdir/$_pkgname/backend/ceramics-ctl" "$pkgdir/usr/bin/ceramics-ctl"
+
+    install -d "$pkgdir/usr/share/doc/$pkgname"
+    cp -R "$srcdir/$_pkgname/README.md" "$srcdir/$_pkgname/docs" \
+        "$pkgdir/usr/share/doc/$pkgname/"
+    install -Dm644 "$srcdir/$_pkgname/LICENSE" \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
