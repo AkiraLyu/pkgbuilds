@@ -1,9 +1,9 @@
 # Maintainer: Akira <akira.uestc@gmail.com>
 _pkgname=ceramics-mk2-ctl
 pkgname=$_pkgname-git
-pkgver=0.1.0.r1.g3b2a902
+pkgver=0.2.0.r2.gd5e7cd1
 pkgrel=1
-pkgdesc='Linux CLI and GTK4 desktop controller for ROSE Ceramics MK2 Bluetooth earbuds'
+pkgdesc='Linux CLI and GTK4/Libadwaita desktop controller for ROSE Ceramics MK2 Bluetooth earbuds'
 arch=('x86_64' 'aarch64')
 url='https://github.com/AkiraLyu/ceramics-mk2-ctl'
 license=('MIT')
@@ -15,6 +15,7 @@ depends=(
     'gtk4'
     'hicolor-icon-theme'
     'json-glib'
+    'libadwaita>=1.5'
     'python'
     'systemd'
 )

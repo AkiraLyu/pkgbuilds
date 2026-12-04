@@ -65,9 +65,9 @@ kde-mimeapps-export --dry-run
 
 `ceramics-mk2-ctl-git` tracks
 [AkiraLyu/ceramics-mk2-ctl](https://github.com/AkiraLyu/ceramics-mk2-ctl). It builds
-the C11 and GTK4 desktop controller with Meson, runs the backend protocol unit tests,
-and installs the Python RFCOMM/BlueZ CLI backend (`ceramics-ctl`), desktop launcher,
-icon, protocol documentation, and MIT license.
+the C11, GTK4, and Libadwaita desktop controller with Meson, runs the backend
+protocol unit tests, and installs the Python RFCOMM/BlueZ CLI backend
+(`ceramics-ctl`), desktop launcher, icon, protocol documentation, and MIT license.
 
 ```sh
 paru --sudo run0 -S ceramics-mk2-ctl-git

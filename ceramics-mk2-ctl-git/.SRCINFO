@@ -1,6 +1,6 @@
 pkgbase = ceramics-mk2-ctl-git
-	pkgdesc = Linux CLI and GTK4 desktop controller for ROSE Ceramics MK2 Bluetooth earbuds
-	pkgver = 0.1.0.r1.g3b2a902
+	pkgdesc = Linux CLI and GTK4/Libadwaita desktop controller for ROSE Ceramics MK2 Bluetooth earbuds
+	pkgver = 0.2.0.r2.gd5e7cd1
 	pkgrel = 1
 	url = https://github.com/AkiraLyu/ceramics-mk2-ctl
 	arch = x86_64
@@ -18,6 +18,7 @@ pkgbase = ceramics-mk2-ctl-git
 	depends = gtk4
 	depends = hicolor-icon-theme
 	depends = json-glib
+	depends = libadwaita>=1.5
 	depends = python
 	depends = systemd
 	optdepends = pipewire: A2DP active codec integration
