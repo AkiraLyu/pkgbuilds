@@ -26,8 +26,14 @@ kde-config
 ```
 
 `kde-config` pulls in App Grid, Adjustable Task Manager, Kate translucent bars,
-WeChat Glass and the Darkly translucent Plasma theme. Rebuild `wechat-glass-live`
-after KWin ABI changes and log in again.
+WeChat Glass, `darkly-akira-git`, and the Darkly translucent Plasma theme. Rebuild
+`wechat-glass-live` after KWin ABI changes and log in again.
+
+`darkly-akira-git` builds the `fix/surface-format-reentrancy` branch of
+[AkiraLyu/Darkly](https://github.com/AkiraLyu/Darkly/tree/fix/surface-format-reentrancy).
+It provides `darkly` and `darkly-bin`, runs the `kstyle6` unit tests during build,
+and replaces upstream `darkly-bin` until the Wayland surface format regression is
+fixed upstream.
 
 Other personal packages include `wps-fps-unlock-git`, `zhihu-collection-export-git`,
 `gamescope-git` (the Anime4K fork)  and `foxvault-git`.

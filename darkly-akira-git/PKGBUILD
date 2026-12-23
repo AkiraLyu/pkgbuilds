@@ -1,0 +1,69 @@
+# Maintainer: Akira <akira.uestc@gmail.com>
+# Upstream: https://github.com/Bali10050/Darkly
+
+_pkgname=darkly
+pkgname=darkly-akira-git
+pkgver=0.6.1.r2.g0425727
+pkgrel=1
+pkgdesc='Fork of Lightly (A modern style for Qt applications, with Wayland surface format re-entrancy fix)'
+arch=('x86_64' 'aarch64')
+url='https://github.com/AkiraLyu/Darkly'
+license=('GPL-2.0-or-later')
+depends=(
+  'kdecoration'
+  'qt6-declarative'
+  'kcoreaddons'
+  'kcmutils'
+  'kcolorscheme'
+  'kconfig'
+  'kguiaddons'
+  'kiconthemes'
+  'kwindowsystem'
+  'frameworkintegration'
+  'libplasma'
+)
+makedepends=(
+  'cmake'
+  'extra-cmake-modules'
+  'git'
+  'kwin'
+  'ninja'
+  'vulkan-headers'
+)
+provides=("${_pkgname}=${pkgver}" "${_pkgname}-bin=${pkgver}")
+conflicts=(
+  'darkly'
+  'darkly-bin'
+  'darkly-qt6-git'
+  'lightly-kf6'
+  'lightly-qt'
+  'lightly-qt6'
+  'lightly-qt6-bin'
+)
+options=('!emptydirs' '!debug')
+source=("${_pkgname}::git+${url}.git#branch=fix/surface-format-reentrancy")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "${srcdir}/${_pkgname}"
+  git describe --tags --long --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
+
+build() {
+  cmake -G Ninja -B build -S "${_pkgname}" \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=ON \
+    -DBUILD_QT6=ON \
+    -DBUILD_QT5=OFF \
+    -Wno-author
+  cmake --build build
+}
+
+check() {
+  QT_QPA_PLATFORM=offscreen ctest --test-dir build/kstyle6 --output-on-failure
+}
+
+package() {
+  DESTDIR="${pkgdir}" cmake --install build
+  rm -rf "${pkgdir}/usr/lib/cmake"
+}

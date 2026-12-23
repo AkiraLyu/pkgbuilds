@@ -1,0 +1,40 @@
+pkgbase = darkly-akira-git
+	pkgdesc = Fork of Lightly (A modern style for Qt applications, with Wayland surface format re-entrancy fix)
+	pkgver = 0.6.1.r2.g0425727
+	pkgrel = 1
+	url = https://github.com/AkiraLyu/Darkly
+	arch = x86_64
+	arch = aarch64
+	license = GPL-2.0-or-later
+	makedepends = cmake
+	makedepends = extra-cmake-modules
+	makedepends = git
+	makedepends = kwin
+	makedepends = ninja
+	makedepends = vulkan-headers
+	depends = kdecoration
+	depends = qt6-declarative
+	depends = kcoreaddons
+	depends = kcmutils
+	depends = kcolorscheme
+	depends = kconfig
+	depends = kguiaddons
+	depends = kiconthemes
+	depends = kwindowsystem
+	depends = frameworkintegration
+	depends = libplasma
+	provides = darkly=0.6.1.r2.g0425727
+	provides = darkly-bin=0.6.1.r2.g0425727
+	conflicts = darkly
+	conflicts = darkly-bin
+	conflicts = darkly-qt6-git
+	conflicts = lightly-kf6
+	conflicts = lightly-qt
+	conflicts = lightly-qt6
+	conflicts = lightly-qt6-bin
+	options = !emptydirs
+	options = !debug
+	source = darkly::git+https://github.com/AkiraLyu/Darkly.git#branch=fix/surface-format-reentrancy
+	sha256sums = SKIP
+
+pkgname = darkly-akira-git
