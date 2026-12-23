@@ -1,15 +1,15 @@
 # Maintainer: Akira <akira.uestc@gmail.com>
 pkgname=kde-config
 pkgver=1.0.0
-pkgrel=9
+pkgrel=10
 pkgdesc='Personal KDE appearance settings and theme controls'
 arch=('any')
 url='https://github.com/AkiraLyu/kde-plugins'
 license=('LicenseRef-unknown')
-depends=(adjustable-task-manager kate-translucent-bars wechat-glass-live darkly-translucent darkly-bin plasma6-themes-layan-git kwin-effect-rounded-corners-git kwin-effects-better-blur-dx kconfig qt6-tools glib2 bash systemd)
+depends=(adjustable-task-manager kate-translucent-bars wechat-glass-live darkly-translucent darkly-akira-git plasma6-themes-layan-git kwin-effect-rounded-corners-git kwin-effects-better-blur-dx kconfig qt6-tools glib2 bash systemd)
 makedepends=(git)
 options=('!debug' '!lto')
-_commit=a9f1c5733cafb7e5f07ea9e87fc9fa1ac735fa08
+_commit=66f9cfb76b3e4bd45b437b8524ea1b9dead0a97c
 source=("kde-plugins::git+$url.git#commit=$_commit")
 sha256sums=('SKIP')
 
